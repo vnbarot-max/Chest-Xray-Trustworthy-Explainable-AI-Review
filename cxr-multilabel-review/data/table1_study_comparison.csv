@@ -1,0 +1,26 @@
+year,study,approach,datasets,main_contribution,reported_outcome,evidence_level,reference_number,doi
+2017,P. Rajpurkar et al.,CNN (DenseNet-121),ChestX-ray14,Deep 121-layer network with class-balanced loss,Pneumonia AUROC 0.841,B,7,10.48550/arXiv.1711.05225
+2017,X. Wang,Weakly supervised CNN,ChestX-ray14,First hospital-scale multi-label CXR benchmark with 14 findings,Mean AUROC 0.748,B,2,10.1109/CVPR.2017.369
+2018,Y. Peng et al.,Rule-based NLP,"ChestX-ray14, OpenI",Negation and uncertainty detection in reports,"Scalable, interpretable label extraction",B,44,10.48550/arXiv.1712.05898
+2018,P. Rajpurkar et al.,CNN + reader study,ChestX-ray14,Direct comparison with practising radiologists on 14 findings,Radiologist-level on the majority of findings,A,8,10.1371/journal.pmed.1002686
+2018,X. Wang,Text + image,ChestX-ray14,Joint disease classification and report generation,Gains over image-only baselines,B,48,10.1109/CVPR.2018.00943
+2019,J. Irvin et al.,Dataset + benchmark,CheXpert (224k),Uncertainty labels and expert-annotated validation set,Mean AUROC ≈0.90 on 5 competition labels,A,3,10.1609/aaai.v33i01.3301590
+2019,A. E. W. Johnson et al.,Dataset,MIMIC-CXR (377k),Large paired image–free-text report corpus,Enables report-supervised learning at scale,A,9,10.1038/s41597-019-0322-0
+2020,A. Bustos,Dataset,PadChest (160k),174 report-derived labels in Spanish,Multi-label benchmark with report text,A,10,10.1016/j.media.2020.101797
+2020,A. Majkowska et al.,CNN,Multi-source,Radiologist-adjudicated reference standard; population-adjusted evaluation,Comparable to radiologists on several findings,A,32,10.1148/radiol.2019191293
+2020,A. Smit et al.,Transformer labeler,CheXpert,BERT labeler trained with expert annotations,Higher label accuracy than rule-based labeler,A,45,10.18653/v1/2020.emnlp-main.117
+2020,H. Sowrirajan,Self-supervised,Multiple CXR sets,MoCo pretraining for radiographs,Improved transfer with limited labels,B,13,10.48550/arXiv.2010.05352
+2021,S.-C. Huang,Vision–language,"CheXpert, MIMIC",Global–local contrastive alignment with attention maps,Improved label efficiency,B,15,10.1109/ICCV48922.2021.00391
+2021,S. Jain et al.,Graph information extraction,MIMIC-CXR,Entity–relation schema for reports,Structured supervision for VLM pretraining,A,46,10.48550/arXiv.2106.14463
+2021,J. T. Wu et al.,Structured annotation,MIMIC-CXR (242k),Scene graphs linking anatomy to observations,Fine-grained grounding supervision,A,50,10.48550/arXiv.2108.00316
+2022,B. Boecking et al.,Vision–language,MIMIC-CXR,CXR-BERT semantics with phrase grounding,Strong transfer and grounding,A,17,10.1007/978-3-031-20059-5_1
+2022,H. Q. Nguyen et al.,Dataset,VinDr-CXR (18k),Radiologist bounding boxes for 22 findings,Localisation-oriented benchmark,A,11,10.1038/s41597-022-01498-w
+2022,E. Tiu et al.,Self-supervised + zero-shot,MIMIC-CXR,Report-supervised contrastive learning without manual labels,Radiologist-level on 5 pathologies,A,14,10.1038/s41551-022-00936-9
+2022,Z. Wang,Vision–language,"MIMIC, CheXpert",Contrastive learning from unpaired image–text data,Robust zero-shot transfer,B,16,10.18653/v1/2022.emnlp-main.256
+2023,S. Bannur et al.,Temporal vision–language,MIMIC-CXR,Exploitation of prior studies in pretraining,Gains on multi-label tasks,A,20,10.1109/CVPR52729.2023.01442
+2023,C. Wu,Knowledge-enhanced VLM,"MIMIC, CheXpert, NIH",Entity-triple supervision derived from reports,State of the art on three datasets,B,18,10.1109/ICCV51070.2023.01954
+2023,K. You et al.,Vision–language,Multi-dataset,Large-scale paired image–text pretraining,Improved zero-shot classification,B,21,10.1007/978-3-031-43895-0_10
+2023,X. Zhang,Knowledge-enhanced VLM,"MIMIC, CheXpert",Anatomy-aware knowledge injection,Improved generalisation,A,19,10.1038/s41467-023-40260-7
+2024,M. Abdullah and S. T. Kim,LLM labeler,Public report corpora,Prompt-based structured labelling with LLMs,Competitive with supervised labelers,C,47,10.2196/preprints.68618
+2024,P. Chambon et al.,Dataset,CheXpert Plus (223k),"Reports, demographics and DICOM metadata released together",Text-rich benchmark for VLM research,A,12,10.48550/arXiv.2405.19538
+2024,Z. Chen et al.,Generative VLM,Multi-source,Instruction tuning for CXR interpretation,Strong report generation and classification,B,22,10.48550/arXiv.2401.12208

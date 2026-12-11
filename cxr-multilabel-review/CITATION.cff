@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this review, please cite it as below."
+title: "Multi-Label Classification of Chest X-Ray Findings: A Comprehensive Review of Image-Based, Text-Based and Multimodal Approaches"
+type: article
+authors:
+  - family-names: "Barot"
+    given-names: "Vishakha"
+    affiliation: "Department of Computer Science & Engineering, Karnavati University, Gandhinagar, Gujarat, India"
+    email: "1202406020001@karnavatiuniversity.ac.in"
+year: 2026
+abstract: >-
+  A structured review synthesising 40 studies (2016-2026) on multi-label chest
+  radiograph classification across image-based, text-based and multimodal approaches,
+  with a four-layer analytical framework, a comparative synthesis of four tables and
+  five figures, a structured gap analysis and a six-stage research agenda.
+keywords:
+  - chest radiography
+  - multi-label classification
+  - deep learning
+  - vision-language models
+  - report labelling
+  - label noise
+license: CC-BY-4.0
+repository-code: "https://github.com/<your-username>/cxr-multilabel-review"

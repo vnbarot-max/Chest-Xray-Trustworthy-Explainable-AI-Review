@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+# Table definitions: caption, header row, column widths (cm), rows
+
+TABLES = {
+"t1": {
+ "caption": "Table 1. Comparison of representative studies on multi-label chest radiograph classification (2017&ndash;2024).",
+ "header": ["Study", "Year", "Approach", "Dataset(s)", "Main contribution", "Reported outcome", "Level"],
+ "widths": [3.2, 1.0, 2.3, 2.2, 4.2, 2.1, 1.4],
+ "rows": [
+  ["[[wang2017]]", "2017", "Weakly supervised CNN", "ChestX-ray14", "First hospital-scale multi-label CXR benchmark with 14 findings", "Mean AUROC 0.748", "B"],
+  ["[[rajpurkar2017]]", "2017", "CNN (DenseNet-121)", "ChestX-ray14", "Deep 121-layer network with class-balanced loss", "Pneumonia AUROC 0.841", "B"],
+  ["[[rajpurkar2018]]", "2018", "CNN + reader study", "ChestX-ray14", "Direct comparison with practising radiologists on 14 findings", "Radiologist-level on the majority of findings", "A"],
+  ["[[irvin2019]]", "2019", "Dataset + benchmark", "CheXpert (224k)", "Uncertainty labels and expert-annotated validation set", "Mean AUROC &asymp;0.90 on 5 competition labels", "A"],
+  ["[[johnson2019]]", "2019", "Dataset", "MIMIC-CXR (377k)", "Large paired image&ndash;free-text report corpus", "Enables report-supervised learning at scale", "A"],
+  ["[[majkowska2020]]", "2020", "CNN", "Multi-source", "Radiologist-adjudicated reference standard; population-adjusted evaluation", "Comparable to radiologists on several findings", "A"],
+  ["[[bustos2020]]", "2020", "Dataset", "PadChest (160k)", "174 report-derived labels in Spanish", "Multi-label benchmark with report text", "A"],
+  ["[[nguyen2022]]", "2022", "Dataset", "VinDr-CXR (18k)", "Radiologist bounding boxes for 22 findings", "Localisation-oriented benchmark", "A"],
+  ["[[chambon2024]]", "2024", "Dataset", "CheXpert Plus (223k)", "Reports, demographics and DICOM metadata released together", "Text-rich benchmark for VLM research", "A"],
+  ["[[wu2021imagenome]]", "2021", "Structured annotation", "MIMIC-CXR (242k)", "Scene graphs linking anatomy to observations", "Fine-grained grounding supervision", "A"],
+  ["[[wang2018tie]]", "2018", "Text + image", "ChestX-ray14", "Joint disease classification and report generation", "Gains over image-only baselines", "B"],
+  ["[[peng2018]]", "2018", "Rule-based NLP", "ChestX-ray14, OpenI", "Negation and uncertainty detection in reports", "Scalable, interpretable label extraction", "B"],
+  ["[[smit2020]]", "2020", "Transformer labeler", "CheXpert", "BERT labeler trained with expert annotations", "Higher label accuracy than rule-based labeler", "A"],
+  ["[[jain2021]]", "2021", "Graph information extraction", "MIMIC-CXR", "Entity&ndash;relation schema for reports", "Structured supervision for VLM pretraining", "A"],
+  ["[[abdullah2024]]", "2024", "LLM labeler", "Public report corpora", "Prompt-based structured labelling with LLMs", "Competitive with supervised labelers", "C"],
+  ["[[tiu2022]]", "2022", "Self-supervised + zero-shot", "MIMIC-CXR", "Report-supervised contrastive learning without manual labels", "Radiologist-level on 5 pathologies", "A"],
+  ["[[sowrirajan2020]]", "2020", "Self-supervised", "Multiple CXR sets", "MoCo pretraining for radiographs", "Improved transfer with limited labels", "B"],
+  ["[[huang2021gloria]]", "2021", "Vision&ndash;language", "CheXpert, MIMIC", "Global&ndash;local contrastive alignment with attention maps", "Improved label efficiency", "B"],
+  ["[[wang2022medclip]]", "2022", "Vision&ndash;language", "MIMIC, CheXpert", "Contrastive learning from unpaired image&ndash;text data", "Robust zero-shot transfer", "B"],
+  ["[[boecking2022]]", "2022", "Vision&ndash;language", "MIMIC-CXR", "CXR-BERT semantics with phrase grounding", "Strong transfer and grounding", "A"],
+  ["[[bannur2023]]", "2023", "Temporal vision&ndash;language", "MIMIC-CXR", "Exploitation of prior studies in pretraining", "Gains on multi-label tasks", "A"],
+  ["[[wu2023medklip]]", "2023", "Knowledge-enhanced VLM", "MIMIC, CheXpert, NIH", "Entity-triple supervision derived from reports", "State of the art on three datasets", "B"],
+  ["[[zhang2023kad]]", "2023", "Knowledge-enhanced VLM", "MIMIC, CheXpert", "Anatomy-aware knowledge injection", "Improved generalisation", "A"],
+  ["[[you2023cxrclip]]", "2023", "Vision&ndash;language", "Multi-dataset", "Large-scale paired image&ndash;text pretraining", "Improved zero-shot classification", "B"],
+  ["[[chen2024chexagent]]", "2024", "Generative VLM", "Multi-source", "Instruction tuning for CXR interpretation", "Strong report generation and classification", "B"],
+ ],
+},
+
+"t2": {
+ "caption": "Table 2. Comparison of the principal technical families for multi-label chest radiograph classification.",
+ "header": ["Family", "Representative methods", "Supervision required", "Principal strengths", "Principal limitations", "Cost"],
+ "widths": [2.2, 3.4, 2.6, 3.1, 3.6, 1.3],
+ "rows": [
+  ["CNN transfer learning", "ResNet, DenseNet, CheXNet [[he2016,huang2017dense,rajpurkar2017]]", "Image-level labels", "Mature, stable, well benchmarked", "Weak localisation; sensitive to label noise", "Low"],
+  ["Attention and weak localisation", "Category-wise attention, CAM-based models [[guan2020,li2018thoracic]]", "Image-level labels (boxes optional)", "Interpretable heat maps; improved recall", "Attention maps are not faithful explanations", "Low"],
+  ["Label-dependency models", "RNN/transformer label chains, GCN over co-occurrence [[yao2017]]", "Image-level labels", "Exploits disease co-occurrence", "Error propagation; brittle to prevalence shift", "Medium"],
+  ["Imbalance-aware objectives", "Focal loss, asymmetric loss [[lin2017,ridnik2021]]", "Image-level labels", "Mitigates long-tail and false-positive dominance", "Hyper-parameter sensitive; AUROC&ndash;F1 trade-off", "Low"],
+  ["Self-supervised pretraining", "MoCo-CXR, contrastive SSL, CheXzero [[sowrirajan2020,tiu2022]]", "Unlabelled images (and reports)", "Reduces annotation dependence", "Compute-heavy; gains vary by downstream task", "High"],
+  ["Report labelers", "NegBio, CheXpert labeler, CheXbert, RadGraph, LLMs [[peng2018,smit2020,jain2021]]", "Report text (plus expert labels)", "Scales labels to millions of reports", "Residual extraction errors; schema mismatch", "Medium"],
+  ["Contrastive vision&ndash;language", "GLoRIA, MedCLIP, BioViL, CXR-CLIP [[huang2021gloria,wang2022medclip,boecking2022,you2023cxrclip]]", "Paired or unpaired image&ndash;text", "Zero-shot and few-shot capability", "Shortcut learning; weak calibration", "High"],
+  ["Knowledge-enhanced VLM", "MedKLIP, KAD [[wu2023medklip,zhang2023kad]]", "Paired text + medical knowledge base", "Grounding in anatomy and findings", "Depends on extraction quality; complex pipelines", "High"],
+  ["Generative foundation models", "CheXagent, LLaVA-Med, Med-Flamingo, Med-PaLM M [[chen2024chexagent,li2023llavamed,moor2023medflamingo,tu2024]]", "Instruction data + paired corpora", "Flexible, multi-task, natural-language output", "Hallucination; evaluation and regulation unresolved", "Very high"],
+ ],
+},
+
+"t3": {
+ "caption": "Table 3. Dataset and performance comparison for publicly available chest radiograph corpora. Reported AUROC ranges are indicative, aggregate heterogeneous splits and label definitions, and are not directly comparable across rows.",
+ "header": ["Dataset", "Year", "Images", "Patients", "Labels", "Reports", "Reported AUROC", "Access"],
+ "widths": [2.6, 1.0, 1.7, 1.6, 2.5, 2.0, 2.9, 2.1],
+ "rows": [
+  ["OpenI [[demner2016]]", "2015", "7,470", "&mdash;", "14 (MTI-derived)", "3,955", "0.70&ndash;0.80", "Open"],
+  ["ChestX-ray14 [[wang2017]]", "2017", "112,120", "30,805", "14", "Not released", "0.75&ndash;0.87", "Open"],
+  ["CheXpert [[irvin2019]]", "2019", "224,316", "65,240", "14 (+ uncertainty)", "Via CheXpert Plus", "0.88&ndash;0.93", "Registration"],
+  ["MIMIC-CXR [[johnson2019]]", "2019", "377,110", "65,379", "14 (JPG subset)", "227,835 studies", "0.85&ndash;0.92", "Credentialed"],
+  ["PadChest [[bustos2020]]", "2020", "160,868", "67,000", "174 + 19 diagnostic", "Available", "0.85&ndash;0.92", "Open"],
+  ["Chest ImaGenome [[wu2021imagenome]]", "2021", "242,072", "&mdash;", "Scene graphs", "Derived from MIMIC", "Grounding only", "Open"],
+  ["VinDr-CXR [[nguyen2022]]", "2022", "18,000", "&mdash;", "22 local / 5 global", "Not released", "0.85&ndash;0.93", "Open"],
+  ["CheXpert Plus [[chambon2024]]", "2024", "223,462", "64,725", "14", "187,199", "0.88&ndash;0.94", "Registration"],
+ ],
+},
+
+"t4": {
+ "caption": "Table 4. Research gap analysis derived from the reviewed literature.",
+ "header": ["Gap", "Evidence from the literature", "Severity", "Research opportunity"],
+ "widths": [3.2, 6.3, 1.6, 5.3],
+ "rows": [
+  ["Label noise and uncertainty", "Report-mined labels disagree with expert reading; uncertainty labels are inconsistent across datasets [[irvin2019,oakden2020,smit2020]]", "High", "Probabilistic label models; uncertainty-aware losses; expert-audited test sets"],
+  ["Long-tailed label distribution", "Rare findings have few positives, so AUROC is unstable and F1 collapses [[wang2017,lai2024longtail]]", "High", "Asymmetric and distribution-balanced losses; retrieval-augmented learning"],
+  ["Shortcut learning", "Models exploit laterality markers, support devices, portable views and demographic cues [[seyyed2021,gichoya2022]]", "High", "Causal representation learning; counterfactual augmentation; shortcut audits"],
+  ["Domain shift", "Performance drops sharply across institutions, scanners and acquisition protocols [[cohen2020limits,raypurkar2021chexternal]]", "High", "Federated training; test-time adaptation; multi-site benchmarks"],
+  ["Evaluation inconsistency", "Metrics, splits and thresholds differ across papers, preventing fair comparison [[cohen2022torch]]", "Medium", "Standardised leaderboards; reporting checklists; calibrated operating points"],
+  ["Text-label fidelity", "Rule-based and neural labelers propagate extraction errors into supervision [[peng2018,smit2020,jain2021]]", "Medium", "LLM labelers with verification; human-in-the-loop curation"],
+  ["Fairness and subgroup performance", "Underdiagnosis is concentrated in under-served groups [[seyyed2021,gichoya2022]]", "High", "Subgroup-stratified reporting; fair representation learning"],
+  ["Interpretability and trust", "Saliency maps are unstable and rarely validated with readers [[selvaraju2017]]", "Medium", "Concept-based and phrase-grounded explanations; reader studies"],
+  ["Prospective clinical validation", "Most evidence is retrospective and single-dataset [[majkowska2020]]", "High", "Prospective, multi-reader, workflow-level trials"],
+  ["Privacy and data governance", "Large multimodal corpora are access-restricted and unevenly distributed [[johnson2019,chambon2024]]", "Medium", "Federated and synthetic data; privacy-preserving pretraining"],
+ ],
+},
+}

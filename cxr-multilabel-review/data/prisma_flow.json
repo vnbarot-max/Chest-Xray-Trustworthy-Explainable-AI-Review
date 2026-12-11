@@ -1,0 +1,25 @@
+{
+  "search_date": "2026-11-27",
+  "pubmed_records": 2008,
+  "other_sources_records": 53,
+  "duplicates_removed": 4,
+  "records_screened": 2057,
+  "records_excluded": {
+    "out_of_scope": 1241,
+    "not_cxr_specific": 494,
+    "review_editorial": 79,
+    "single_disease_binary": 35,
+    "total": 1849
+  },
+  "assessed_for_eligibility": 208,
+  "included_in_synthesis": 40,
+  "bibliometric_only": 168,
+  "included_by_family": {
+    "image_based": 15,
+    "text_based": 4,
+    "multimodal": 11,
+    "datasets_and_other": 10
+  },
+  "references_total": 53,
+  "references_methodological": 13
+}
